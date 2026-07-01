@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Orders | Earth & Ember</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .sidebar {
+      background: #fff;
+      padding: 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+      height: fit-content;
+    }
+    .sidebar a {
+      display: block;
+      padding: 0.8rem 1rem;
+      color: var(--dark);
+      text-decoration: none;
+      font-weight: 500;
+      border-radius: 4px;
+      margin-bottom: 0.5rem;
+    }
+    .sidebar a.active, .sidebar a:hover {
+      background-color: var(--gray);
+      color: var(--primary);
+    }
+    .dashboard-content {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    }
+    .order-card {
+      border: 1px solid var(--gray);
+      border-radius: 6px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .order-header {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--gray);
+      padding-bottom: 0.8rem;
+      margin-bottom: 1rem;
+      font-weight: bold;
+    }
+    .status-badge {
+      background: var(--accent);
+      color: var(--dark);
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo">EARTH & EMBER</a>
+    <nav>
+      <a href="index.html">Shop</a>
+      <a href="cart.html">Cart (<span class="cart-count">0</span>)</a>
+      <a href="#" id="logout-btn">Logout</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h2>My Account</h2>
+    <div class="dashboard-grid">
+      
+      <aside class="sidebar">
+        <a href="user-dashboard.html">Profile Settings</a>
+        <a href="user-orders.html" class="active">My Orders</a>
+      </aside>
+
+      <section class="dashboard-content">
+        <h3>Order History</h3>
+        <p style="margin-bottom: 1.5rem;">Track and review your past studio orders.</p>
+        
+        <div id="orders-list">
+          </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="products-data.js"></script>
+  <script src="auth.js"></script>
+  <script src="cart.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Security Check
+      Auth.checkAccess('user');
+
+      const user = Auth.getCurrentUser();
+      const ordersList = document.getElementById('orders-list');
+      
+      // Get all global orders and filter for this user
+      const allOrders = JSON.parse(localStorage.getItem('orders')) || [];
+      const userOrders = allOrders.filter(order => order.userEmail === user.email);
+
+      if (userOrders.length === 0) {
+        ordersList.innerHTML = '<p>You have not placed any orders yet.</p>';
+        return;
+      }
+
+      // Render order lists
+      ordersList.innerHTML = userOrders.map(order => `
+        <div class="order-card">
+          <div class="order-header">
+            <div>Order ID: ${order.orderId}</div>
+            <div>Date: ${order.date}</div>
+          </div>
+          <div style="margin-bottom: 1rem;">
+            <strong>Items:</strong>
+            <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+              ${order.items.map(item => `<li>${item.name} (Qty: ${item.quantity}) - $${(item.price * item.quantity).toFixed(2)}</li>`).join('')}
+            </ul>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; border-top: 1px dashed var(--gray); padding-top: 0.8rem;">
+            <div><strong>Grand Total:</strong> $${order.total.toFixed(2)}</div>
+            <div>Status: <span class="status-badge">${order.status}</span></div>
+          </div>
+        </div>
+      `).join('');
+
+      // Handle sign out
+      document.getElementById('logout-btn').addEventListener('click', (e) => {
+        e.preventDefault();
+        Auth.logout();
+      });
+    });
+  </script>
+</body>
+</html>

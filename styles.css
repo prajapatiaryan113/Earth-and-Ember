@@ -1,0 +1,149 @@
+/* ==========================================
+   EARTH & EMBER STUDIO - GLOBAL STYLES
+   ========================================== */
+:root {
+  --primary: #8C6239;    /* Warm Terracotta */
+  --accent: #D9A05B;     /* Soft Ember Gold */
+  --dark: #2C2520;       /* Charcoal Clay */
+  --light: #F9F6F0;      /* Soft Linen/Off-white */
+  --gray: #E6E0D8;       /* Light Stone Gray */
+  --sans: 'Segoe UI', Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--sans);
+  background-color: var(--light);
+  color: var(--dark);
+  line-height: 1.6;
+}
+
+/* --- NAVIGATION --- */
+header {
+  background-color: #fff;
+  border-bottom: 1px solid var(--gray);
+  padding: 1.5rem 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+nav a {
+  margin-left: 1.5rem;
+  text-decoration: none;
+  color: var(--dark);
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+nav a:hover {
+  color: var(--primary);
+}
+
+.cart-count {
+  background-color: var(--accent);
+  color: var(--dark);
+  padding: 0.1rem 0.5rem;
+  border-radius: 50%;
+  font-size: 0.8rem;
+  margin-left: 0.2rem;
+}
+
+/* --- HERO SECTION --- */
+.hero {
+  text-align: center;
+  padding: 5rem 1rem;
+  background: linear-gradient(rgba(44, 37, 32, 0.4), rgba(44, 37, 32, 0.4)), url('https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=1200&q=80') center/cover;
+  color: #fff;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+/* --- PRODUCT GRID --- */
+.container {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+#shop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.product-card {
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  transition: transform 0.2s;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+}
+
+.product-card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.product-card h3 {
+  margin: 1rem 0 0.5rem;
+  font-size: 1.2rem;
+}
+
+.product-card p {
+  color: var(--primary);
+  font-weight: bold;
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+button {
+  background-color: var(--primary);
+  color: #fff;
+  border: none;
+  padding: 0.8rem 1.2rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  width: 100%;
+  transition: background-color 0.2s;
+}
+
+button:hover {
+  background-color: #704d2a;
+}
+
+/* --- FOOTER --- */
+footer {
+  text-align: center;
+  padding: 3rem 1rem;
+  background-color: var(--dark);
+  color: var(--gray);
+  margin-top: 4rem;
+}

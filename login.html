@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Earth & Ember</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .auth-form-container { max-width: 400px; margin: 4rem auto; padding: 2rem; background: #fff; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+    .auth-form-container h2 { margin-bottom: 1.5rem; text-align: center; color: var(--primary); }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 500; }
+    .form-group input { width: 100%; padding: 0.8rem; border: 1px solid var(--gray); border-radius: 4px; }
+    .auth-switch { text-align: center; margin-top: 1.5rem; display: block; color: var(--primary); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">EARTH & EMBER</a>
+    <nav>
+      <a href="index.html">Shop</a>
+      <a href="cart.html">Cart (<span class="cart-count">0</span>)</a>
+      <a href="login.html">Login</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="auth-form-container">
+      <h2>Login</h2>
+      <form id="login-form">
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" required autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" required autocomplete="current-password">
+        </div>    
+        <a href="admin-orders.html">
+        <button type="submit">Login</button>
+        </a>
+      </form>
+      <a href="register.html" class="auth-switch">Don't have an account? Register here</a>
+    </div>
+  </main>
+
+  <script src="products-data.js"></script>
+  <script src="auth.js"></script>
+  <script src="cart.js"></script>
+  <script>
+    // Wire up the form to the auth.js system
+    document.getElementById('login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      Auth.login(email, password);
+    });
+  </script>
+</body>
+</html>

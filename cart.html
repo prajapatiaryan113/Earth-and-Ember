@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Shopping Cart | Earth & Ember</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Quick styling specific to the cart page table */
+    table { width: 100%; border-collapse: collapse; margin-top: 2rem; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+    th, td { padding: 1.2rem; text-align: left; border-bottom: 1px solid var(--gray); }
+    th { background: var(--gray); }
+    .cart-summary { text-align: right; margin-top: 2rem; }
+    .cart-summary h3 { margin-bottom: 1rem; }
+    .cart-summary button { width: auto; padding: 1rem 2rem; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo">EARTH & EMBER</a>
+    <nav>
+      <a href="index.html">Shop</a>
+      <a href="cart.html">Cart (<span class="cart-count">0</span>)</a>
+      <a href="login.html">Login</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h2>Your Cart</h2>
+    
+    <table>
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Price</th>
+          <th>Quantity</th>
+          <th>Total</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="cart-table-body"></tbody>
+    </table>
+
+    <div class="cart-summary">
+      <h3>Grand Total: <span id="cart-total">$0.00</span></h3>
+      <button onclick="window.location.href='checkout.html'">Proceed to Checkout</button>
+    </div>
+  </main>
+
+  <script src="products-data.js"></script>
+  <script src="cart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

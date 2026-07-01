@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout | Earth & Ember</title>
+  <link rel="stylesheet" href="styles.css">
+  
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  
+  <style>
+    .checkout-layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem; margin-top: 2rem; }
+    .checkout-card { background: #fff; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 500; }
+    .form-group input { width: 100%; padding: 0.8rem; border: 1px solid var(--gray); border-radius: 4px; }
+    
+    /* Map Styling */
+    #map { height: 250px; width: 100%; border-radius: 8px; margin-top: 0.5rem; border: 1px solid var(--gray); }
+    .locate-btn { background-color: var(--dark); color: #fff; margin-bottom: 1rem; width: auto; padding: 0.5rem 1rem; font-size: 0.9rem; }
+    .locate-btn:hover { background-color: var(--primary); }
+
+    .order-summary-item { display: flex; justify-content: space-between; margin-bottom: 1rem; border-bottom: 1px solid var(--gray); padding-bottom: 0.5rem; }
+    .free-badge { color: #27ae60; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo">EARTH & EMBER</a>
+    <nav>
+      <a href="index.html">Shop</a>
+      <a href="cart.html">Cart (<span class="cart-count">0</span>)</a>
+      <a href="login.html">Login</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h2>Checkout</h2>
+    <div class="checkout-layout">
+      
+      <div class="checkout-card">
+        <h3>Shipping Details</h3>
+        
+        <form id="shipping-form" style="margin-top: 1.5rem;">
+          <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" required>
+          </div>
+
+          <div class="form-group">
+            <label>Set Delivery Location on Map</label>
+            <button type="button" class="locate-btn" id="locate-me-btn">📍 Autofill Current Location</button>
+            <div id="map"></div>
+            <p style="font-size: 0.8rem; color: #666; margin-top: 0.5rem;">Click/Tap on the map or click the button above to drop your delivery pin.</p>
+          </div>
+
+          <div class="form-group">
+            <label for="address">Delivery Address / Coordinates</label>
+            <input type="text" id="address" required placeholder="Select location on map above or type here">
+          </div>
+          
+          <div class="form-group">
+            <label for="city">City</label>
+            <input type="text" id="city" required value="Lucknow">
+          </div>
+          <button type="submit">Place Order</button>
+        </form>
+      </div>
+
+      <div class="checkout-card">
+        <h3>Order Summary</h3>
+        <div id="checkout-items-list" style="margin-top: 1.5rem;"></div>
+        
+        <div class="order-summary-item" style="margin-top: 1rem;">
+          <span>Delivery Charge:</span>
+          <span class="free-badge">FREE (₹0)</span>
+        </div>
+
+        <div class="order-summary-item" style="font-weight: bold; font-size: 1.2rem; border-top: 2px solid var(--dark); padding-top: 1rem; margin-top: 1rem;">
+          <span>Grand Total:</span>
+          <span id="checkout-total">₹0.00</span>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+  <script src="products-data.js"></script>
+  <script src="auth.js"></script>
+  <script src="cart.js"></script>
+  <script src="payment.js"></script>
+  
+  <script>
+    let map, marker;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const itemsList = document.getElementById('checkout-items-list');
+      const totalSpan = document.getElementById('checkout-total');
+      const cart = Cart.getCart();
+
+      if(cart.length === 0) {
+        itemsList.innerHTML = '<p>Your cart is empty.</p>';
+        return;
+      }
+
+      itemsList.innerHTML = cart.map(item => `
+        <div class="order-summary-item">
+          <span>${item.name} (x${item.quantity})</span>
+          <span>₹${(item.price * item.quantity).toLocaleString('en-IN')}</span>
+        </div>
+      `).join('');
+
+      // No delivery fee added to the total calculation
+      totalSpan.textContent = `₹${Cart.getCartTotal().toLocaleString('en-IN')}`;
+
+      // --- INITIALIZE MAP ---
+      // Defaults map center to Lucknow, India
+      const defaultLat = 26.8467;
+      const defaultLng = 80.9462;
+      
+      map = L.map('map').setView([defaultLat, defaultLng], 12);
+
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors'
+      }).addTo(map);
+
+      // Add draggable delivery marker
+      marker = L.marker([defaultLat, defaultLng], { draggable: true }).addTo(map);
+
+      // Event: Map is clicked
+      map.on('click', (e) => {
+        const { lat, lng } = e.latlng;
+        updateLocation(lat, lng);
+      });
+
+      // Event: Marker is dragged
+      marker.on('dragend', () => {
+        const position = marker.getLatLng();
+        updateLocation(position.lat, position.lng);
+      });
+
+      // Event: Get GPS Location
+      document.getElementById('locate-me-btn').addEventListener('click', () => {
+        if (navigator.geolocation) {
+          navigator.geolocation.getCurrentPosition((position) => {
+            const lat = position.coords.latitude;
+            const lng = position.coords.longitude;
+            map.setView([lat, lng], 15);
+            updateLocation(lat, lng);
+          }, () => {
+            alert("Could not access your location. Please drop a pin on the map instead.");
+          });
+        } else {
+          alert("Geolocation is not supported by your browser.");
+        }
+      });
+    });
+
+    // Helper: Update coordinates in address field and slide marker
+    function updateLocation(lat, lng) {
+      marker.setLatLng([lat, lng]);
+      document.getElementById('address').value = `Delivery Pin: Lat ${lat.toFixed(6)}, Lng ${lng.toFixed(6)}`;
+    }
+
+    // Submit Order Details
+    document.getElementById('shipping-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const shippingDetails = {
+        name: document.getElementById('fullName').value,
+        address: document.getElementById('address').value,
+        city: document.getElementById('city').value,
+        postal: "N/A"
+      };
+
+      Payment.processOrder(shippingDetails);
+    });
+  </script>
+</body>
+</html>

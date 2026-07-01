@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Dashboard | Earth & Ember</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .sidebar {
+      background: #fff;
+      padding: 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+      height: fit-content;
+    }
+    .sidebar a {
+      display: block;
+      padding: 0.8rem 1rem;
+      color: var(--dark);
+      text-decoration: none;
+      font-weight: 500;
+      border-radius: 4px;
+      margin-bottom: 0.5rem;
+    }
+    .sidebar a.active, .sidebar a:hover {
+      background-color: var(--gray);
+      color: var(--primary);
+    }
+    .dashboard-content {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    }
+    .profile-card {
+      border-top: 1px solid var(--gray);
+      padding-top: 1.5rem;
+      margin-top: 1.5rem;
+    }
+    .profile-info {
+      margin-bottom: 1rem;
+    }
+    .profile-info span {
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo">EARTH & EMBER</a>
+    <nav>
+      <a href="index.html">Shop</a>
+      <a href="cart.html">Cart (<span class="cart-count">0</span>)</a>
+      <a href="#" id="logout-btn">Logout</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h2>My Account</h2>
+    <div class="dashboard-grid">
+      
+      <aside class="sidebar">
+        <a href="user-dashboard.html" class="active">Profile Settings</a>
+        <a href="user-orders.html">My Orders</a>
+      </aside>
+
+      <section class="dashboard-content">
+        <h3>Welcome back, <span id="user-greeting">Guest</span>!</h3>
+        <p>From your dashboard, you can view your recent orders and manage your account details.</p>
+        
+        <div class="profile-card">
+          <h4>Account Details</h4>
+          <div class="profile-info" style="margin-top: 1rem;">
+            <p><span>Name:</span> <span id="profile-name">-</span></p>
+          </div>
+          <div class="profile-info">
+            <p><span>Email:</span> <span id="profile-email">-</span></p>
+          </div>
+          <div class="profile-info">
+            <p><span>Account Type:</span> <span id="profile-role">-</span></p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="products-data.js"></script>
+  <script src="auth.js"></script>
+  <script src="cart.js"></script>
+  <script>
+    // Security check & rendering profile data
+    document.addEventListener('DOMContentLoaded', () => {
+      // Ensure user is actually logged in
+      Auth.checkAccess('user'); 
+
+      const user = Auth.getCurrentUser();
+      if (user) {
+        document.getElementById('user-greeting').textContent = user.name;
+        document.getElementById('profile-name').textContent = user.name;
+        document.getElementById('profile-email').textContent = user.email;
+        document.getElementById('profile-role').textContent = user.role.toUpperCase();
+      }
+
+      // Handle sign-out click
+      document.getElementById('logout-btn').addEventListener('click', (e) => {
+        e.preventDefault();
+        Auth.logout();
+      });
+    });
+  </script>
+</body>
+</html>

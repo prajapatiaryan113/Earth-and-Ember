@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Users | Earth & Ember</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .admin-layout { display: grid; grid-template-columns: 260px 1fr; gap: 2rem; margin-top: 2rem; }
+    .admin-sidebar { background: var(--dark); padding: 2rem 1.5rem; border-radius: 8px; height: fit-content; }
+    .admin-sidebar a { display: block; padding: 0.8rem 1rem; color: var(--gray); text-decoration: none; font-weight: 500; border-radius: 4px; margin-bottom: 0.5rem; }
+    .admin-sidebar a.active, .admin-sidebar a:hover { background-color: var(--primary); color: #fff; }
+    .admin-main { background: #fff; padding: 2.5rem; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+    table { width: 100%; border-collapse: collapse; margin-top: 1.5rem; }
+    th, td { padding: 1rem; text-align: left; border-bottom: 1px solid var(--gray); }
+    th { background: var(--light); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo">EARTH & EMBER <span style="font-size:0.8rem; color:var(--accent);">[ADMIN]</span></a>
+    <nav>
+      <a href="index.html">View Storefront</a>
+      <a href="#" id="logout-btn">Logout</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="admin-layout">
+      <aside class="admin-sidebar">
+        <a href="admin-dashboard.html">Overview</a>
+        <a href="admin-products.html">Products</a>
+        <a href="admin-orders.html">Orders</a>
+        <a href="admin-users.html" class="active">Users</a>
+        <a href="admin-messages.html">Messages</a>
+        <a href="admin-settings.html">Settings</a>
+      </aside>
+
+      <section class="admin-main">
+        <h3>User Directory</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Full Name</th>
+              <th>Email</th>
+              <th>Role</th>
+            </tr>
+          </thead>
+          <tbody id="users-directory-body"></tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+
+  <script src="products-data.js"></script>
+  <script src="auth.js"></script>
+  <script src="admin.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      Auth.checkAccess('admin');
+
+      const usersBody = document.getElementById('users-directory-body');
+      const users = JSON.parse(localStorage.getItem('users')) || [];
+
+      usersBody.innerHTML = users.map(user => `
+        <tr>
+          <td>${user.id}</td>
+          <td><strong>${user.name}</strong></td>
+          <td>${user.email}</td>
+          <td style="color: ${user.role === 'admin' ? 'red' : 'green'}; font-weight:bold;">${user.role.toUpperCase()}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('logout-btn').addEventListener('click', (e) => {
+        e.preventDefault();
+        Auth.logout();
+      });
+    });
+  </script>
+</body>
+</html>
