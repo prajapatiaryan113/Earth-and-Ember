@@ -52,6 +52,7 @@ Earth & Ember provides a simple digital marketplace where customers can
 The long-term vision is to transform it into a **hyperlocal pottery marketplace**, connecting nearby customers directly with local potters.
 
 ---
+<img width="1897" height="905" alt="Screenshot 2026-07-20 122803" src="https://github.com/user-attachments/assets/758b1c59-1283-4efa-80e9-a965d8d10e7a" />
 
 ## Current Features
 
@@ -66,7 +67,7 @@ The long-term vision is to transform it into a **hyperlocal pottery marketplace*
 * Clean UI
 
 ---
-
+<img width="1902" height="907" alt="Screenshot 2026-07-20 122836" src="https://github.com/user-attachments/assets/cc3d446b-b303-4a57-9d34-a3a3b8ce5bfe" />
 ## Future Vision
 
 This project is only the beginning.
@@ -86,6 +87,7 @@ Future versions will include:
 The ultimate goal is to help preserve traditional pottery while making it accessible through technology.
 
 ---
+<img width="1917" height="896" alt="Screenshot 2026-07-20 122947" src="https://github.com/user-attachments/assets/5d67d861-f582-4452-96ae-5f3c080658f6" />
 
 ## Technologies Used
 
@@ -119,8 +121,3 @@ This project strengthened my understanding of frontend development, authenticati
 I'm a Data Science student who enjoys solving practical problems using technology. My goal is to build applications that are useful in everyday life while continuously improving my skills in software development and data science.
 
 If you have suggestions or feedback, I'd love to hear them.
-<img width="1917" height="896" alt="Screenshot 2026-07-20 122947" src="https://github.com/user-attachments/assets/5d67d861-f582-4452-96ae-5f3c080658f6" />
-<img width="1902" height="907" alt="Screenshot 2026-07-20 122836" src="https://github.com/user-attachments/assets/cc3d446b-b303-4a57-9d34-a3a3b8ce5bfe" />
-<img width="1897" height="905" alt="Screenshot 2026-07-20 122803" src="https://github.com/user-attachments/assets/758b1c59-1283-4efa-80e9-a965d8d10e7a" />
-user-attachments/assets/4681574a-bf9d-4666-8393-26b5edc34e18" />
-<img width="570" height="331" alt="Screenshot 2025-01-09 230841" src="https://github.com/user-attachments/assets/194ed67b-e959-4457-a3ce-58739dccf705" />
